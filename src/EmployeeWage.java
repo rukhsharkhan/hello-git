@@ -1,16 +1,18 @@
 
 import java.util.Random;
 
-class Employee {
-    int rate = 20;
-    int hrs = 8;
-    int days = 20;
+public class EmployeeWage {
 
-    int wage(int h) {
+    static int rate = 20;
+    static int hrs = 8;
+    static int days = 20;
+
+    static int wage(int h) {
         return h * rate;
     }
 
-    void check() {
+    static void check() {
+
         Random r = new Random();
         int a = r.nextInt(2);
 
@@ -21,7 +23,8 @@ class Employee {
         }
     }
 
-    void dailyWage() {
+    static void dailyWage() {
+
         Random r = new Random();
         int a = r.nextInt(2);
 
@@ -32,11 +35,12 @@ class Employee {
         }
     }
 
-    void partTime() {
+    static void partTime() {
         System.out.println("Part Time Wage: " + wage(8));
     }
 
-    void monthlyWage() {
+    static void monthlyWage() {
+
         int w = 0;
 
         for (int i = 1; i <= days; i++) {
@@ -46,14 +50,18 @@ class Employee {
         System.out.println("Monthly Wage: " + w);
     }
 
-    void totalWage() {
+    static void totalWage() {
+
         int w = 0;
         int d = 0;
         int h = 0;
 
         while (d < 20 && h < 100) {
-            w = w + wage(hrs);
-            h = h + hrs;
+
+            int workingHours = Math.min(hrs, 100 - h);
+
+            w = w + wage(workingHours);
+            h = h + workingHours;
             d++;
         }
 
@@ -61,37 +69,35 @@ class Employee {
         System.out.println("Total Hours: " + h);
         System.out.println("Total Wage: " + w);
     }
-}
 
-public class EmployeeWage {
     public static void main(String[] args) {
 
-        Employee e = new Employee();
-
-        e.check();
-        e.dailyWage();
-        e.partTime();
-        e.monthlyWage();
-        e.totalWage();
+        System.out.println("Welcome to Employee Wage Computation");
 
         int ch = 5;
 
         switch (ch) {
+
             case 1:
-                e.check();
+                check();
                 break;
+
             case 2:
-                e.dailyWage();
+                dailyWage();
                 break;
+
             case 3:
-                e.partTime();
+                partTime();
                 break;
+
             case 4:
-                e.monthlyWage();
+                monthlyWage();
                 break;
+
             case 5:
-                e.totalWage();
+                totalWage();
                 break;
+
             default:
                 System.out.println("Invalid Choice");
         }
